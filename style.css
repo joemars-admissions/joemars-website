@@ -220,32 +220,6 @@ textarea {
     flex-direction: column;
 }
 
-
-/* CO-CURRICULAR ACTIVITIES */
-
-.instruction {
-    font-size: 14px;
-    margin-bottom: 15px;
-}
-
-.activities {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px 25px;
-}
-
-.activities label {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-weight: normal;
-}
-
-.activities input {
-    width: auto;
-}
-
-
 /* BUTTONS */
 
 .button-group {
@@ -267,17 +241,12 @@ button {
     transition: 0.3s;
 }
 
+.notice {
+    margin-top: 20px;
+}
+
 .submit-btn {
     background-color: #168447;
-}
-
-.update-btn {
-    background-color: #1769aa;
-}
-
-.search-btn {
-    background-color: #e39a18;
-    color: #222;
 }
 
 .reset-btn {
