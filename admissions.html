@@ -151,7 +151,7 @@
                     </div>
                     <!-- 1. Class Level Selection -->
 <label for="class_level"><strong>Applying For (Class Level) *</strong></label><br>
-<select id="class_level" name="Applying_For_Class" required onchange="updateFee()"
+<select id="class_level" name="Applying_For_Class" required onchange="updateFee()">
   <option value="Select Class Level">-- Select Class Level --</option>
   <option value="Creche" data-fee="550">Crèche (Registration: GHS 550)</option>
   <option value="Nursery" data-fee="550">Nursery (Registration with books: GHS 850)</option>
@@ -178,10 +178,10 @@
   <!-- Payment Details & Inputs (Hidden automatically when fee is 0) -->
   <div id="momo_details_section">
     <ul>
-      <li><strong>Network:</strong> MTN MoMo / Telecel Cash</li>
+      <li><strong>Network:</strong> MTN MoMo</li>
       <li><strong>Number:</strong> 054 520 1585</li>
       <li><strong>Merchant ID:</strong>2400516305911</li> 
-      <li><strong>Account Name: Issac Ayim</strong> []</li>
+      <li><strong>Account Name: Isaac Ayim</strong> []</li>
       <li><strong>Reference:</strong> Student's Full Name</li>
     </ul>
 
@@ -192,14 +192,13 @@
       id="momo_transaction_id" 
       name="MoMo_Transaction_ID" 
       placeholder="e.g., 28491038472" 
-      pattern="[0-9A-Za-z]{8,15}" 
       title="Enter the valid Transaction ID from your MoMo confirmation SMS"
       required 
     >
 
     <!-- Network Selection -->
     <label for="momo_network"><strong>Network Used *</strong></label><br>
-    <select id="momo_network" name="MoMo_Network_Used" required
+    <select id="momo_network" name="MoMo_Network_Used" required>
     <option value="">-- Select Network --</option>
       <option value="Merchant ID">2400516305911</option>  
       <option value="MTN MoMo">MTN MoMo</option>
