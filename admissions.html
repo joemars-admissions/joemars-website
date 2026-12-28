@@ -151,33 +151,37 @@
                     </div>
                     <!-- 1. Class Level Selection -->
 <label for="class_level"><strong>Applying For (Class Level) *</strong></label><br>
-<select id="class_level" name="Applying_For_Class" required onchange="updateFee()" style="width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 15px;">
+<select id="class_level" name="Applying_For_Class" required onchange="updateFee()"
   <option value="">-- Select Class Level --</option>
-  <option value="Creche" data-fee="0">Crèche (Registration: Free / GHS 0)</option>
-  <option value="KG" data-fee="0">Kindergarten / KG (Registration: Free / GHS 0)</option>
-  <option value="Nursery" data-fee="550">Nursery (Registration: GHS 550)</option>
-  <option value="Lower Primary" data-fee="500">Lower Primary (Registration: GHS 500)</option>
-  <option value="Upper Primary" data-fee="500">Upper Primary (Registration: GHS 500)</option>
-  <option value="JHS" data-fee="500">Junior High School / JHS (Registration: GHS 500)</option>
+  <option value="Creche" data-fee="550">Crèche (Registration: GHS 550)</option>
+  <option value="Nursery" data-fee="550">Nursery (Registration with books: GHS 850)</option>
+  <option value="KG" data-fee="950">Kindergarten / KG (Registration with books: GHS 950)</option>
+  <option value="Lower Primary" data-fee="500">Lower Primary (Registration without books: GHS 500)</option>
+  <option value="Lower Primary" data-fee="500">Lower Primary (Registration with books: GHS 1050)</option>
+  <option value="Upper Primary" data-fee="500">Upper Primary (Registration without books: GHS 500)</option>
+  <option value="Upper Primary" data-fee="500">Upper Primary (Registration with books: GHS 500)</option>
+  <option value="JHS" data-fee="500">Junior High School / JHS (Registration with books: GHS 500)</option>
+  <option value="JHS" data-fee="500">Junior High School / JHS (Registration with books: GHS 2000)</option>
 </select>
 
 <!-- Hidden input so Web3Forms emails the exact fee expected to the school -->
 <input type="hidden" name="Expected_Registration_Fee" id="expected_fee_input" value="">
 
 <!-- 2. Dynamic Mobile Money Payment Section -->
-<div id="payment_box" style="background-color: #f8f9fa; border: 1px solid #ddd; padding: 15px; border-radius: 6px; margin-bottom: 20px;">
-  <h3 style="margin-top: 0;">Admission Registration Fee</h3>
+<div id="payment_box"> 
+    <h3 style="margin-top: 0;">Admission Registration Fee</h3>
   
-  <p style="font-size: 1.05em;">
+  <p>
     Amount to Pay Now: <strong id="display_fee" style="color: #d9534f;">Select a class above</strong>
   </p>
 
   <!-- Payment Details & Inputs (Hidden automatically when fee is 0) -->
   <div id="momo_details_section">
-    <ul style="line-height: 1.6;">
+    <ul>
       <li><strong>Network:</strong> MTN MoMo / Telecel Cash</li>
-      <li><strong>Number / Merchant ID:</strong> 024 XXX XXXX</li>
-      <li><strong>Account Name:</strong> [Exact Name on MoMo Account]</li>
+      <li><strong>Number:</strong> 054 520 1585</li>
+      <li><strong>Merchant ID:</strong>2400516305911</li> 
+      <li><strong>Account Name: Issac Ayim</strong> []</li>
       <li><strong>Reference:</strong> Student's Full Name</li>
     </ul>
 
@@ -191,27 +195,27 @@
       pattern="[0-9A-Za-z]{8,15}" 
       title="Enter the valid Transaction ID from your MoMo confirmation SMS"
       required 
-      style="width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 10px;"
     >
 
     <!-- Network Selection -->
     <label for="momo_network"><strong>Network Used *</strong></label><br>
-    <select id="momo_network" name="MoMo_Network_Used" required style="width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 12px;">
-      <option value="">-- Select Network --</option>
+    <select id="momo_network" name="MoMo_Network_Used" required
+    <option value="">-- Select Network --</option>
+      <option value="Merchant ID">2400516305911</option>  
       <option value="MTN MoMo">MTN MoMo</option>
       <option value="Telecel Cash">Telecel Cash</option>
       <option value="AT Money">AT Money</option>
     </select>
 
     <!-- Confirmation Checkbox -->
-    <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9em; margin-bottom: 15px;">
+    <label>
       <input type="checkbox" id="payment_confirmed" name="Payment_Confirmed" value="Yes" required>
       I confirm I have transferred the exact registration fee shown above and entered the correct Transaction ID.
     </label>
   </div>
 
   <!-- Note on Daily School Charges (Always visible for reference) -->
-  <div style="background-color: #eef5f9; padding: 10px; border-left: 4px solid #31708f; font-size: 0.9em;">
+  <div>
     <strong>Note on Ongoing Daily Fees (Payable once admitted):</strong><br>
     • Classes Fee: <strong>GHS 1.00</strong> daily<br>
     • Canteen + Fees + Fare: <strong>GHS 15.00</strong> daily
