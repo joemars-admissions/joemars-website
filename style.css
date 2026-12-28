@@ -318,6 +318,10 @@ footer {
         justify-content: center;
     }
 
+    .notice {
+        margin-top: 10px;
+    }
+
     .form-container {
         padding: 18px;
     }
