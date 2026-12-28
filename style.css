@@ -241,10 +241,6 @@ button {
     transition: 0.3s;
 }
 
-.notice {
-    margin-top: 20px;
-}
-
 .submit-btn {
     background-color: #168447;
 }
