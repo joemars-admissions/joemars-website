@@ -150,18 +150,18 @@
                         </div>
                     </div>
                     <!-- 1. Class Level Selection -->
-<label for="class_level" style="margin-top: 20px;"><strong>Applying For (Class Level) *</strong></label><br>
+<label for="class_level" style="margin-top: 20px;">Applying For (Class Level)</label><br>
 <select id="class_level" name="Applying_For_Class" required onchange="updateFee()">
   <option value="Select Class Level">-- Select Class Level --</option>
   <option value="Creche" data-fee="550">Crèche (Registration: GHS 550)</option>
-  <option value="Nursery" data-fee="550">Nursery (Registration with books: GHS 850)</option>
+  <option value="Nursery" data-fee="850">Nursery (Registration with books: GHS 850)</option>
   <option value="KG" data-fee="950">Kindergarten / KG (Registration with books: GHS 950)</option>
+  <option value="Lower Primary" data-fee="1050">Lower Primary (Registration with books: GHS 1050)</option>
   <option value="Lower Primary" data-fee="500">Lower Primary (Registration without books: GHS 500)</option>
-  <option value="Lower Primary" data-fee="500">Lower Primary (Registration with books: GHS 1050)</option>
+  <option value="Upper Primary" data-fee="1050">Upper Primary (Registration with books: GHS 1050)</option>
   <option value="Upper Primary" data-fee="500">Upper Primary (Registration without books: GHS 500)</option>
-  <option value="Upper Primary" data-fee="500">Upper Primary (Registration with books: GHS 1050)</option>
   <option value="JHS" data-fee="500">Junior High School / JHS (Registration with books: GHS 500)</option>
-  <option value="JHS" data-fee="500">Junior High School / JHS (Registration with books: GHS 2000)</option>
+  <option value="JHS" data-fee="2000">Junior High School / JHS (Registration with books: GHS 2000)</option>
 </select>
 
 <!-- Hidden input so Web3Forms emails the exact fee expected to the school -->
@@ -172,7 +172,7 @@
     <h3 style="margin-top: 20px;">Admission Registration Fee</h3>
   
   <p>
-    Amount to Pay Now: <strong id="display_fee" style="color: #d9534f;">Select a class above</strong>
+    <label for="payment">Amount to Pay Now:</label><strong id="display_fee" style="color: #d9534f;">Select a class above</strong>
   </p>
 
   <!-- Payment Details & Inputs (Hidden automatically when fee is 0) -->
