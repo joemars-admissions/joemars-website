@@ -1,28 +1,90 @@
-<strong>JOEMARS EDUCATIONAL COMPLEX</strong>
-<h1 style="text-align: center; margin-top: 20px;">Terminal Report Card</h1>
-<p type="text" id="name" placeholder="">Name:</p>
-<P type="text" id="class" placeholder="">Class:</P>
-<p type="text" id="term" placeholder="">Term:</p>
-<table border="1">
-<thead>
-<tr><th>Subjects</th></tr>
-<tr><th>Class Score(30)</th></tr>
-<tr><th>Exam Score(70)</th></tr>
-<tr><th>Total</th></tr>
-<tr><th>Grade</th></tr>
-</thead>
- <tbody id="rows">
-   <td>English</td>
-   <td>Mathematics</td>
-   <td>Science</td>
-   <td>Computing</td>
-   <td>R.M.E</td>
-   <td>Creative Arts</td>
- </tbody> 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report Card - Joemars Educational Complex</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 700px; margin: auto; padding: 15px; }
+  h1, h2 { text-align: center; margin: 5px; }
+  label { display: block; margin: 10px 0; }
+  input, textarea { font: inherit; padding: 4px; box-sizing: border-box; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #333; padding: 4px; text-align: center; }
+  td input { width: 100%; border: none; }
+  textarea { width: 100%; }
+  button { padding: 10px 25px; margin-top: 10px; }
+  @media print { button, a { display: none; } }
+</style>
+</head>
+<body>
+<p><a href="index.html">Back to Home</a></p>
+<h1>Joemars Educational Complex</h1>
+<h2>Terminal Report Card</h2>
+
+<label>Name: <input type="text"></label>
+<label>Class: <input type="text"></label>
+<label>Term: <input type="text"></label>
+
+<table>
+  <thead>
+    <tr><th>Subject</th><th>Class Score (30)</th><th>Exam Score (70)</th><th>Total</th><th>Grade</th></tr>
+  </thead>
+  <tbody id="rows"></tbody>
 </table>
 
-<p><b>Overall Total: 0</b></p>
-
-<p type="remarks" id="remarks" placeholder="">Remarks:<textarea></textarea></p>
-
+<p><b>Overall total: <span id="overall">0</span></b></p>
+<label>Remarks: <textarea rows="3"></textarea></label>
 <button onclick="window.print()">Print</button>
+
+<script>
+  // Change the subjects here
+  const subjects = ["English", "Mathematics", "Science", "Social Studies", "Computing", "R.M.E.", "Creative Arts"];
+  const rows = document.getElementById("rows");
+
+  subjects.forEach(function (subject) {
+    rows.innerHTML += `<tr>
+      <td>${subject}</td>
+      <td><input type="number" class="cs" min="0" max="30"></td>
+      <td><input type="number" class="ex" min="0" max="70"></td>
+      <td class="total"></td>
+      <td class="grade"></td>
+    </tr>`;
+  });
+
+  // Change the grading system here
+  function grade(score) {
+    if (score >= 80) return "A";
+    if (score >= 70) return "B";
+    if (score >= 60) return "C";
+    if (score >= 50) return "D";
+    if (score >= 40) return "E";
+    return "F";
+  }
+
+  rows.addEventListener("input", function () {
+    let overall = 0;
+    for (const row of rows.children) {
+      const cs = row.querySelector(".cs");
+      const ex = row.querySelector(".ex");
+      const totalCell = row.querySelector(".total");
+      const gradeCell = row.querySelector(".grade");
+
+      if (cs.value === "" || ex.value === "") {
+        totalCell.textContent = "";
+        gradeCell.textContent = "";
+      } else if (!cs.checkValidity() || !ex.checkValidity()) {
+        totalCell.textContent = "Check";
+        gradeCell.textContent = "";
+      } else {
+        const total = Number(cs.value) + Number(ex.value);
+        totalCell.textContent = total;
+        gradeCell.textContent = grade(total);
+        overall += total;
+      }
+    }
+    document.getElementById("overall").textContent = overall;
+  });
+</script>
+</body>
+</html>
