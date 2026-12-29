@@ -45,7 +45,7 @@ header {
 .logo {
     width: 65px;
     height: 65px;
-    background-color: #f5bd38;
+    background-color: none;
     color: #063b66;
     border-radius: 50%;
     display: flex;
@@ -258,7 +258,7 @@ button:hover {
 /* FOOTER */
 
 footer {
-    background-color: #216606e8;
+    background-color: #0b4d2c;
     color: rgba(189, 189, 2, 0.788);
     text-align: center;
     padding: 20px;
