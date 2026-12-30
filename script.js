@@ -26,7 +26,6 @@ function confirmSubmit() {
     return proceed;
 }
 
-<script>
 const photo = document.getElementById("photo");
 const photoLink = document.getElementById("photoLink");
 const photoStatus = document.getElementById("photoStatus");
@@ -61,4 +60,4 @@ photo.addEventListener("change", async () => {
     setStatus("Upload failed: " + err.message + ". Choose the picture again.", false);
   }
 });
-</script>
+
